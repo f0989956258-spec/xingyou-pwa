@@ -281,13 +281,14 @@ function plan(){const t=S.trip,a=t.days[S.day];let tm=540,h="",endAct=540;
  a.forEach((p,i)=>{let s=tm;const nt=isNight(p);if(nt&&s<1080){h+=`<div class="leg">🍽️ 用餐休息，18:00 後進入夜市活動</div>`;s=1080}tm=s+p.stay;const over=tm>1320&&p.type!=="stay";if(p.type!=="stay")endAct=tm;
   h+=`<div class="stop"><div class="tm" style="${over?"color:var(--warn)":""}">${hm(s)}</div><div class="mid"><b>${esc(p.name)}</b><div class="meta"><span class="tag">${TG[p.type]}</span>${REC.has(p.name)?'<span class="tag">⭐ 推薦</span>':""}${nt?'<span class="tag">🌙 夜間</span>':""}${over?'<span style="color:var(--warn)">⚠ 超過 22:00 </span>':""}${p.type==="stay"?"今晚住宿":"停留 "+p.stay+" 分"} <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+" "+t.dest)}" target="_blank" rel="noopener" style="color:var(--ac)">📍地圖</a></div></div><div class="ops"><button class="mini" aria-label="上移" onclick="mv(${i},-1)">↑</button><button class="mini" aria-label="下移" onclick="mv(${i},1)">↓</button><button class="mini x" aria-label="移除" onclick="del(${i})">✕</button></div></div>`;
   if(i<a.length-1){const g=leg(p,a[i+1]);tm+=g.t;h+=`<div class="leg">${g.i} ${g.m}約 ${g.t} 分鐘（${g.d.toFixed(1)} 公里）</div>`}});
- const used=new Set(t.days.flat().map(p=>p.name)),last=a[a.length-1];
- let pool=D[t.dest].filter(x=>!used.has(x[0])).map(mk);if(last)pool.sort((x,y)=>dist(last,x)-dist(last,y));
- return `<main>${dayBar()}${accommodationCard(t,S.day)}
- ${a.length?`<div class="tl">${h}</div><p class="sub" style="margin-top:12px">預計 ${hm(540)} 出發，${hm(endAct)} 結束${endAct>1320?"，已超過 22:00 終止時間，建議刪減景點":"（22:00 前收工）"}</p>`:`<div class="empty">這天還沒有景點，從下方加入。</div>`}
- <label>附近景點${last?"（離最後一站由近到遠）":""}</label>
- <div class="chips">${pool.slice(0,6).map(p=>chip("＋ "+esc(p.name),false,`add('${p.name}')`)).join("")||'<span class="sub">景點都排進行程了</span>'}</div>
- <button class="btn" style="background:var(--ac2);color:var(--ac)" onclick="regen()">依偏好重新排程</button></main>`}
+	 const used=new Set(t.days.flat().map(p=>p.name)),last=a[a.length-1];
+	 let pool=D[t.dest].filter(x=>!used.has(x[0])).map(mk);if(last)pool.sort((x,y)=>dist(last,x)-dist(last,y));
+	 return `<main>${dayBar()}
+	 ${a.length?`<div class="tl">${h}</div><p class="sub" style="margin-top:12px">預計 ${hm(540)} 出發，${hm(endAct)} 結束${endAct>1320?"，已超過 22:00 終止時間，建議刪減景點":"（22:00 前收工）"}`:`<div class="empty">這天還沒有景點，從下方加入。</div>`}
+	 <label>附近景點${last?"（離最後一站由近到遠）":""}</label>
+	 <div class="chips">${pool.slice(0,6).map(p=>chip("＋ "+esc(p.name),false,`add('${p.name}')`)).join("")||'<span class="sub">景點都排進行程了</span>'}</div>
+	 <button class="btn" style="background:var(--ac2);color:var(--ac)" onclick="regen()">依偏好重新排程</button>
+	 ${accommodationCard(t,S.day)}</main>`}
 
 function gm(a){const q=p=>encodeURIComponent(p.name+" "+S.trip.dest);return "https://www.google.com/maps/dir/?api=1&origin="+q(a[0])+"&destination="+q(a[a.length-1])+(a.length>2?"&waypoints="+a.slice(1,-1).map(q).join("%7C"):"")+"&travelmode=transit"}
 const IS_IOS_DEVICE=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
