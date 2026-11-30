@@ -1,4 +1,4 @@
-const VERSION = "xingyou-pwa-v6";
+const VERSION = "xingyou-pwa-v7";
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const INDEX_URL = new URL("./index.html", self.registration.scope).href;
