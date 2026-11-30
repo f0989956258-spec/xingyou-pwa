@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2F6F62">
+  <meta name="description" content="行遊全球地圖與行程規劃 PWA 使用說明。">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <title>行遊｜使用說明</title>
+  <style>
+    :root{--bg:#f4f1e7;--card:#fffefa;--ink:#293a32;--sub:#68796d;--accent:#2f6f62;--accent-soft:#e8f0e7;--line:#d5ddce;--sun:#e8a45b;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -10%,rgba(232,164,91,.14),transparent 44%),var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+    body{padding:calc(20px + var(--safe-top)) 16px calc(28px + var(--safe-bottom))}
+    main{width:min(760px,100%);margin:0 auto}
+    .hero{position:relative;overflow:hidden;background:var(--accent);color:#fffefa;border-radius:28px;padding:28px 24px 30px;box-shadow:0 18px 45px rgba(41,58,50,.18)}
+    .hero:after{content:"";position:absolute;right:-18px;bottom:-40px;width:170px;height:170px;border:2px dashed rgba(255,255,255,.42);border-radius:50%;box-shadow:0 0 0 16px rgba(255,255,255,.06),0 0 0 34px rgba(255,255,255,.05)}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;letter-spacing:.06em}
+    h1,h2,h3,p{position:relative;z-index:1}h1{margin:17px 0 5px;font-size:clamp(30px,7vw,48px);line-height:1.15;letter-spacing:.04em}h1:after{content:"";display:inline-block;width:34px;height:10px;margin-left:8px;border-top:2px dashed var(--sun);border-right:2px dashed var(--sun);transform:translateY(-4px);border-radius:0 14px 0 0}.hero p{max-width:520px;margin:0;color:rgba(255,254,250,.82)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;position:relative;z-index:1}.cta,.back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;padding:9px 15px;text-decoration:none;font-weight:800}.cta{background:var(--sun);color:var(--ink)}.back{border:1px solid rgba(255,255,255,.4);color:#fffefa}
+    .section-title{margin:29px 3px 10px;font-size:21px}.section-sub{margin:0 3px 15px;color:var(--sub)}
+    .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 8px 24px rgba(41,58,50,.06)}.step.wide{grid-column:1/-1}.step-number{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:900}.step h3{margin:12px 0 4px;font-size:17px}.step p{margin:0;color:var(--sub)}
+    .tip{background:var(--accent-soft);border:1px solid #cbdcc9;border-radius:18px;padding:17px 18px;margin-top:12px}.tip strong{color:var(--accent)}.tip p{margin:5px 0 0;color:var(--sub)}
+    .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pill{border-radius:999px;background:var(--card);border:1px solid var(--line);padding:7px 11px;color:var(--sub);font-size:13px}.pill b{color:var(--accent)}
+    footer{text-align:center;color:var(--sub);font-size:13px;margin-top:25px}footer a{color:var(--accent);font-weight:800}
+    @media(max-width:560px){body{padding-left:12px;padding-right:12px}.hero{padding:24px 19px 25px}.steps{grid-template-columns:1fr}.step.wide{grid-column:auto}}
+  </style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <span class="eyebrow">✦ GLOBAL TRAVEL PLANNER</span>
+    <h1 id="hero-title">把世界排進行程</h1>
+    <p>行遊是免 API Key 的全球地點與旅程規劃工具。用 Google Maps 找地點，再把真正想去的地方收進每日行程。</p>
+    <div class="hero-actions"><a class="cta" href="./">開始規劃</a><a class="back" href="./">回到行程</a></div>
+  </section>
+
+  <h2 class="section-title">五步驟，快速上手</h2>
+  <p class="section-sub">不需要註冊，也不需要輸入 Google Maps API Key。</p>
+  <div class="steps">
+    <article class="step"><span class="step-number">01</span><h3>先設定旅程</h3><p>選擇縣市或建立第一份行程，再設定天數、興趣與每日活動強度。</p></article>
+    <article class="step"><span class="step-number">02</span><h3>搜尋全球地點</h3><p>切換到「地圖」，輸入景點、餐廳、旅館或城市，點擊「搜尋地圖」開啟 Google Maps。</p></article>
+    <article class="step"><span class="step-number">03</span><h3>加入某一天</h3><p>把 Google Maps 找到的名稱與地址貼回欄位，選擇類型與停留時間，再加入指定日期。</p></article>
+    <article class="step"><span class="step-number">04</span><h3>整理路線</h3><p>在行程頁使用上下箭頭調整順序；點擊每個地點的「導航」，或開啟整日 Google Maps 路線。</p></article>
+    <article class="step wide"><span class="step-number">05</span><h3>補上住宿，安心出發</h3><p>在每日行程底部填寫住宿名稱、地址、電話與備註。填好後可點「直接導航」或「撥打電話」，資料會保存到本機。</p></article>
+  </div>
+
+  <h2 class="section-title">你可以這樣使用</h2>
+  <div class="tip"><strong>全球搜尋</strong><p>搜尋結果由 Google Maps 顯示；免 API Key 版本不會讀取或同步 Google Maps 的評論、照片或房價。</p></div>
+  <div class="tip"><strong>離線使用</strong><p>首次在線上開啟後，Service Worker 會保存 App Shell。沒有網路時，仍可查看與編輯已保存行程；外部地圖導航需要重新連線。</p></div>
+  <div class="tip"><strong>旅館資訊</strong><p>地址可開啟 Google Maps 導航，電話可在手機上直接撥打。未填資料時，按鈕會保持停用提示。</p></div>
+
+  <h2 class="section-title">常用入口</h2>
+  <div class="quick"><span class="pill"><b>🗺️ 地圖</b> 全球搜尋</span><span class="pill"><b>🗓️ 行程</b> 每日安排</span><span class="pill"><b>🚄 交通</b> 城際估算</span><span class="pill"><b>💰 預算</b> 旅費分帳</span><span class="pill"><b>👥 協作</b> 旅伴與筆記</span></div>
+
+  <footer>行遊｜台灣縣市旅遊 · <a href="./">立即開始規劃</a></footer>
+</main>
+<script>
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    navigator.serviceWorker.register("./sw.js", {scope: "./"}).catch(() => {});
+  }
+</script>
+</body>
+</html>

@@ -349,7 +349,7 @@ function render(){const A=document.getElementById("app");
  if(!S.trip){A.innerHTML=create();window.XingyouCloud?.mount();return}
  S.trip=normalizeTrip(S.trip)||null;if(!S.trip){A.innerHTML=create();return}S.day=Math.max(0,Math.min(S.day,S.trip.days.length-1));
  const t=S.trip,view={plan,map:mapv,rail,budget,team}[S.tab]||plan,V=view(),T=[["plan","🗓️","行程"],["map","🗺️","地圖"],["rail","🚄","交通"],["budget","💰","預算"],["team","👥","協作"]];
- A.innerHTML=`<header><div><h2>${esc(t.dest)} ${t.days.length} 日遊</h2></div><button class="ghost" onclick="reset()">新行程</button></header>${V}<nav>${T.map(x=>`<button class="${S.tab===x[0]?"on":""}" onclick="setTab('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join("")}</nav>`;window.XingyouCloud?.mount()}
+ A.innerHTML=`<header><div><h2>${esc(t.dest)} ${t.days.length} 日遊</h2></div><div class="row"><a class="ghost" style="text-decoration:none;color:var(--tx)" href="./onboarding.html">使用說明</a><button class="ghost" onclick="reset()">新行程</button></div></header>${V}<nav>${T.map(x=>`<button class="${S.tab===x[0]?"on":""}" onclick="setTab('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join("")}</nav>`;window.XingyouCloud?.mount()}
 render();
 </script>
 <script>
